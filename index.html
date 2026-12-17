@@ -626,6 +626,382 @@
     transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1);
   }
   #flash1111.on { opacity: 1; }
+
+  /* ========== FASE 1: BOTÓN ESQUINA "MIS 15 LIRIOS" ========== */
+  #ramoCornerBtn {
+    position: fixed;
+    top: calc(16px + env(safe-area-inset-top, 0px));
+    right: calc(16px + env(safe-area-inset-right, 0px));
+    z-index: 11;
+    display: none;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 24px;
+    border: 1px solid rgba(244, 114, 182, 0.5);
+    background: rgba(16, 10, 28, 0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(13px, 3.3vw, 15px);
+    color: #fff5fa;
+    text-shadow: 0 0 10px rgba(244, 114, 182, 0.55);
+    box-shadow:
+      0 0 16px rgba(244, 114, 182, 0.22),
+      0 0 24px rgba(251, 191, 36, 0.14),
+      inset 0 0 12px rgba(251, 191, 36, 0.08);
+    cursor: pointer;
+    white-space: nowrap;
+    user-select: none;
+    -webkit-user-select: none;
+    overflow: visible;
+    animation: ramoCornerBeat 2.5s ease-in-out infinite;
+    transition: opacity 0.6s ease, transform 0.3s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+  }
+  #ramoCornerBtn:active {
+    transform: scale(0.95);
+  }
+  #ramoCornerBtn.complete {
+    animation: none;
+    border-color: rgba(251, 191, 36, 0.65);
+    box-shadow: 0 0 18px rgba(251, 191, 36, 0.28), inset 0 0 10px rgba(244, 114, 182, 0.12);
+  }
+  #ramoCornerBtn.live-enter {
+    animation: ramoLiveIn 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .ramo-pulse-ring {
+    position: absolute;
+    inset: -3px;
+    border-radius: 28px;
+    border: 2px solid rgba(251, 191, 36, 0.9);
+    box-shadow: 0 0 16px rgba(251, 191, 36, 0.65);
+    pointer-events: none;
+    opacity: 0;
+  }
+  #ramoCornerBtn.highlight-pulse .ramo-pulse-ring {
+    animation: ramoRingExpand 0.85s ease-out 3;
+  }
+  @keyframes ramoCornerBeat {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.04); }
+  }
+  @keyframes ramoLiveIn {
+    0%   { opacity: 0; transform: scale(0.86); box-shadow: 0 0 42px rgba(251, 191, 36, 0.95), 0 0 70px rgba(244, 114, 182, 0.6); }
+    55%  { opacity: 1; transform: scale(1.06); box-shadow: 0 0 36px rgba(251, 191, 36, 0.85), 0 0 60px rgba(244, 114, 182, 0.45); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  @keyframes ramoRingExpand {
+    0%   { opacity: 0.95; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1.55, 1.85); }
+  }
+
+  /* ========== FASE 1: EMERGENTE DE BIENVENIDA ========== */
+  #ramoWelcomeOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 18px;
+    box-sizing: border-box;
+    background: rgba(6, 4, 14, 0.62);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    opacity: 0;
+    transition: opacity 0.45s ease;
+    overflow: hidden;
+  }
+  #ramoWelcomeOverlay.open {
+    display: flex;
+  }
+  .ramo-petals {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .ramo-petal {
+    position: absolute;
+    top: -12%;
+    border-radius: 70% 30% 65% 35% / 60% 40% 60% 40%;
+    opacity: 0;
+    pointer-events: none;
+    animation: ramoPetalFall linear infinite;
+  }
+  @keyframes ramoPetalFall {
+    0%   { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
+    12%  { opacity: 0.72; }
+    85%  { opacity: 0.65; }
+    100% { transform: translate3d(var(--drift, 28px), 112vh, 0) rotate(var(--rot, 260deg)); opacity: 0; }
+  }
+  .ramo-welcome-card {
+    position: relative;
+    z-index: 2;
+    width: min(340px, calc(100vw - 36px));
+    padding: 28px 24px 24px;
+    box-sizing: border-box;
+    border-radius: 26px;
+    background: rgba(16, 10, 28, 0.86);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(244, 114, 182, 0.42);
+    box-shadow:
+      0 18px 50px rgba(0, 0, 0, 0.55),
+      0 0 28px rgba(244, 114, 182, 0.18),
+      0 0 46px rgba(251, 191, 36, 0.14),
+      inset 0 0 22px rgba(186, 230, 253, 0.06);
+    text-align: center;
+  }
+  .ramo-welcome-kicker {
+    margin: 0 0 14px;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(14px, 3.6vw, 16px);
+    letter-spacing: 0.08em;
+    color: #fcd34d;
+    text-shadow: 0 0 14px rgba(251, 191, 36, 0.45);
+  }
+  .ramo-welcome-body {
+    margin: 0 0 14px;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(20px, 5vw, 24px);
+    line-height: 1.42;
+    color: #fff5fb;
+    text-shadow: 0 0 18px rgba(244, 114, 182, 0.25);
+  }
+  .ramo-welcome-sub {
+    margin: 0 0 22px;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: clamp(14px, 3.5vw, 16px);
+    color: rgba(245, 215, 235, 0.78);
+  }
+  .ramo-welcome-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ramo-btn-primary {
+    width: 100%;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 16px;
+    background: linear-gradient(95deg, #f9a8d4 0%, #93c5fd 52%, #fcd34d 100%);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: clamp(17px, 4.2vw, 19px);
+    color: #1a0a2e;
+    cursor: pointer;
+    box-shadow: 0 6px 22px rgba(244, 114, 182, 0.32), 0 0 18px rgba(251, 191, 36, 0.18);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .ramo-btn-primary:active {
+    transform: scale(0.97);
+  }
+  .ramo-btn-secondary {
+    width: 100%;
+    padding: 9px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.04);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: clamp(15px, 3.6vw, 16.5px);
+    color: rgba(245, 215, 235, 0.78);
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .ramo-btn-secondary:active {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  /* ========== FASE 1: VENTANA DE CARTITAS (15 LIRIOS) ========== */
+  #ramoCardsOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 22;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 16px;
+    box-sizing: border-box;
+    background: rgba(6, 4, 14, 0.65);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    opacity: 0;
+    transition: opacity 0.38s ease;
+  }
+  #ramoCardsOverlay.open {
+    display: flex;
+  }
+  .ramo-cards-card {
+    position: relative;
+    width: min(360px, calc(100vw - 32px));
+    padding: 24px 22px 20px;
+    box-sizing: border-box;
+    border-radius: 26px;
+    background: rgba(16, 10, 28, 0.88);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(244, 114, 182, 0.4);
+    box-shadow:
+      0 18px 50px rgba(0, 0, 0, 0.6),
+      0 0 28px rgba(244, 114, 182, 0.18),
+      0 0 46px rgba(251, 191, 36, 0.14),
+      inset 0 0 22px rgba(186, 230, 253, 0.06);
+    text-align: center;
+  }
+  .ramo-cards-close {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 16px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+  .ramo-cards-close:active {
+    background: rgba(255, 255, 255, 0.14);
+  }
+  .ramo-cards-title {
+    margin: 0 0 4px;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(20px, 5vw, 24px);
+    background: linear-gradient(135deg, #ffffff 20%, #ffd4e8 55%, #fef3c7 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .ramo-cards-sub {
+    margin: 0 0 14px;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: 13.5px;
+    color: rgba(254, 243, 199, 0.72);
+  }
+  .ramo-card-stage {
+    min-height: 175px;
+    padding: 22px 18px;
+    border-radius: 20px;
+    background: linear-gradient(145deg, rgba(244, 114, 182, 0.09), rgba(147, 197, 253, 0.06) 55%, rgba(251, 191, 36, 0.08));
+    border: 1px solid rgba(244, 114, 182, 0.25);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: grab;
+    touch-action: pan-y;
+    transition: opacity 0.22s ease, transform 0.22s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .ramo-card-stage.golden-lily {
+    border-color: rgba(251, 191, 36, 0.55);
+    box-shadow: 0 0 24px rgba(251, 191, 36, 0.16), inset 0 0 18px rgba(251, 191, 36, 0.08);
+  }
+  .ramo-card-badge {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: 13.5px;
+    letter-spacing: 0.06em;
+    color: #fcd34d;
+  }
+  .ramo-card-text {
+    margin: 0;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(21px, 5.2vw, 25px);
+    line-height: 1.4;
+    color: #fff6fb;
+    text-shadow: 0 0 16px rgba(244, 114, 182, 0.25);
+  }
+  .ramo-card-swipe-hint {
+    margin: 10px 0 12px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10.5px;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.36);
+  }
+  .ramo-dots {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .ramo-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    border: none;
+    padding: 0;
+    background: rgba(255, 255, 255, 0.18);
+    cursor: pointer;
+    transition: transform 0.2s, background 0.25s, box-shadow 0.25s;
+  }
+  .ramo-dot.opened {
+    background: rgba(249, 168, 212, 0.65);
+  }
+  .ramo-dot.active {
+    background: #fcd34d;
+    transform: scale(1.35);
+    box-shadow: 0 0 8px rgba(251, 191, 36, 0.85);
+  }
+  .ramo-card-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .ramo-nav-btn {
+    width: 44px;
+    height: 38px;
+    border-radius: 14px;
+    border: 1px solid rgba(244, 114, 182, 0.35);
+    background: rgba(255, 255, 255, 0.06);
+    color: #fef3c7;
+    font-size: 20px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.15s, background 0.2s;
+  }
+  .ramo-nav-btn:active:not(:disabled) {
+    transform: scale(0.94);
+    background: rgba(244, 114, 182, 0.2);
+  }
+  .ramo-nav-btn:disabled {
+    opacity: 0.28;
+    cursor: default;
+  }
+  .ramo-card-counter {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: 18px;
+    color: #fef3c7;
+    letter-spacing: 0.06em;
+  }
 </style>
 </head>
 <body>
@@ -682,8 +1058,68 @@
 <div id="flash1111"></div>
 <div id="msg1111"></div>
 
+<!-- Fase 1: Botón esquina permanente del ramo -->
+<button id="ramoCornerBtn" type="button" aria-label="Mis 15 lirios">
+  <span id="ramoCornerText">🌸 Mis 15 lirios · 0/15</span>
+  <span class="ramo-pulse-ring" aria-hidden="true"></span>
+</button>
+
+<!-- Fase 1: Emergente de bienvenida (solo primera vez) -->
+<div id="ramoWelcomeOverlay" role="dialog" aria-modal="true" aria-labelledby="ramoWelcomeKicker">
+  <div class="ramo-petals" id="ramoWelcomePetals" aria-hidden="true"></div>
+  <div class="ramo-welcome-card" id="ramoWelcomeCard">
+    <p class="ramo-welcome-kicker" id="ramoWelcomeKicker">✦ algo nuevo en tu galaxia ✦</p>
+    <p class="ramo-welcome-body" id="ramoWelcomeBody"></p>
+    <p class="ramo-welcome-sub">Los encuentras arriba, en la esquina ✦</p>
+    <div class="ramo-welcome-actions">
+      <button class="ramo-btn-primary" id="ramoWelcomeOpen" type="button">Abrir mi ramo 🌸</button>
+      <button class="ramo-btn-secondary" id="ramoWelcomeLater" type="button">Después</button>
+    </div>
+  </div>
+</div>
+
+<!-- Fase 1: Ventana de cartitas (15 mensajes) -->
+<div id="ramoCardsOverlay" role="dialog" aria-modal="true" aria-labelledby="ramoCardsTitle">
+  <div class="ramo-cards-card" id="ramoCardsCard">
+    <button class="ramo-cards-close" id="ramoCardsClose" type="button" aria-label="Cerrar">✕</button>
+    <h2 class="ramo-cards-title" id="ramoCardsTitle">Mis 15 lirios 🌸</h2>
+    <p class="ramo-cards-sub" id="ramoCardsSub">0 de 15 abiertos</p>
+    <div class="ramo-card-stage" id="ramoCardStage">
+      <span class="ramo-card-badge" id="ramoCardBadge">Lirio 1 ✦</span>
+      <p class="ramo-card-text" id="ramoCardText"></p>
+    </div>
+    <p class="ramo-card-swipe-hint">desliza o usa las flechas</p>
+    <div class="ramo-dots" id="ramoDots"></div>
+    <div class="ramo-card-nav">
+      <button class="ramo-nav-btn" id="ramoPrevBtn" type="button" aria-label="Anterior">‹</button>
+      <span class="ramo-card-counter" id="ramoCardCounter">1 / 15 ✦</span>
+      <button class="ramo-nav-btn" id="ramoNextBtn" type="button" aria-label="Siguiente">›</button>
+    </div>
+  </div>
+</div>
+
 <script>
 (() => {
+  const NOMBRE = 'Annie';
+  const MENSAJES = [
+    'Hoy es un día especial ✦ cumples 15 años, Annie.',
+    'Quince años de ti, y qué bonito que existas.',
+    'Gracias por aparecer en mi vida justo cuando más lo necesitaba.',
+    'Eres mi parte favorita del día.',
+    'Tu risa cura mi tristeza.',
+    'Gracias por escucharme, y por dejarme escucharte.',
+    'Estoy aquí siempre para ti, nunca lo olvides.',
+    'Me encanta cómo eres, con todo lo que eres.',
+    'Vales oro, y ojalá nunca lo olvides.',
+    'Que este año de tu vida te regale todo lo bonito que mereces.',
+    'Eres mi 11:11 y no te cambiaría por nada ni nadie.',
+    'Eres hermosa, y aun así es lo menos interesante de ti.',
+    'Brillas con luz propia, mi estrella favorita.',
+    'Mi bello ángel.',
+    'Te quiero mucho, Anggely ✦ gracias por existir.'
+  ];
+  const FECHA_DESBLOQUEO = new Date(2026, 11, 17, 0, 0, 0);
+
   const $ = id => document.getElementById(id);
   const mobile = matchMedia('(pointer:coarse)').matches || innerWidth < 700;
 
@@ -692,6 +1128,44 @@
   const urlParams = new URLSearchParams(location.search);
   const forcedDay = urlParams.has('sim') && urlParams.get('sim') === 'dia'; // fuerza modo 11/11
   const forced1111 = urlParams.has('sim') && urlParams.get('sim') === '1111'; // fuerza minuto 11:11
+  const simRamoParam = urlParams.get('sim');
+  const isSimRamoEspecial = simRamoParam === 'especial';
+  const isSimRamoDespues = simRamoParam === 'despues';
+  const isSimRamo = isSimRamoEspecial || isSimRamoDespues;
+
+  // Limpieza silenciosa para pruebas (?reset=1)
+  try {
+    if (urlParams.get('reset') === '1') {
+      localStorage.removeItem('ramo_desbloqueado');
+      localStorage.removeItem('ramo_tarjeta_vista');
+      localStorage.removeItem('lirios15');
+    }
+  } catch (e) {}
+
+  function isRamoDiaEspecial() {
+    try {
+      if (isSimRamoEspecial) return true;
+      if (isSimRamoDespues) return false;
+      const d = new Date();
+      return d.getMonth() === 11 && d.getDate() === 17;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function isRamoDesbloqueado() {
+    try {
+      if (isSimRamo) return true;
+      try {
+        if (localStorage.getItem('ramo_desbloqueado') === '1') return true;
+      } catch (e) {}
+      if (Date.now() >= FECHA_DESBLOQUEO.getTime()) {
+        try { localStorage.setItem('ramo_desbloqueado', '1'); } catch (e) {}
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
 
   // Detecta si es el día 11 de noviembre (mes base‑0 = 10) o está forzado
   function isSpecialDay() {
@@ -765,6 +1239,19 @@
     if (titleEl) titleEl.textContent = 'Hoy es 11/11 ✦';
     if (dedicEl) dedicEl.textContent = '¡Es hoy, es hoy!';
   }
+
+  /* ========== FASE 1: INTRO ESPECIAL DÍA 15 AÑOS ========== */
+  function applyRamoIntroText() {
+    try {
+      if (isRamoDiaEspecial()) {
+        const titleEl = $('introTitle');
+        const dedicEl = $('introDedication');
+        if (titleEl) titleEl.textContent = 'Hoy es un día especial ✦';
+        if (dedicEl) dedicEl.textContent = 'tus 15 años, ' + NOMBRE;
+      }
+    } catch (e) {}
+  }
+  applyRamoIntroText();
 
   /* ==========================================================
      1. THREE.JS: ENCUADRE ÓPTIMO EN CELULARES Y COMPUTADORAS
@@ -2063,6 +2550,495 @@
   })();
 
   /* ==========================================================
+     5c. RAMO DE 15 LIRIOS (FASE 1)
+     ========================================================== */
+  let onRamoEnterExperience = null;
+  (function initRamoFase1() {
+    try {
+      const cornerBtn = $('ramoCornerBtn');
+      const cornerText = $('ramoCornerText');
+      const welcomeOverlay = $('ramoWelcomeOverlay');
+      const welcomeCard = $('ramoWelcomeCard');
+      const welcomeBody = $('ramoWelcomeBody');
+      const welcomePetals = $('ramoWelcomePetals');
+      const welcomeOpenBtn = $('ramoWelcomeOpen');
+      const welcomeLaterBtn = $('ramoWelcomeLater');
+
+      const cardsOverlay = $('ramoCardsOverlay');
+      const cardsCloseBtn = $('ramoCardsClose');
+      const cardsSub = $('ramoCardsSub');
+      const cardStage = $('ramoCardStage');
+      const cardBadge = $('ramoCardBadge');
+      const cardText = $('ramoCardText');
+      const cardDots = $('ramoDots');
+      const prevBtn = $('ramoPrevBtn');
+      const nextBtn = $('ramoNextBtn');
+      const cardCounter = $('ramoCardCounter');
+
+      let simOpenedLilies = [];
+      let simTarjetaVista = false;
+      let currentCardIdx = 0;
+      let wasRamoUnlocked = isRamoDesbloqueado();
+      let welcomeScheduled = false;
+      let petalsBuilt = false;
+
+      // stopPropagation en esquina, emergente y cartitas
+      [cornerBtn, welcomeOverlay, cardsOverlay].filter(Boolean).forEach(el => {
+        ['pointerdown', 'pointerup', 'pointermove'].forEach(evt => {
+          el.addEventListener(evt, e => e.stopPropagation());
+        });
+      });
+
+      function getOpenedLilies() {
+        try {
+          if (isSimRamo) return simOpenedLilies.slice();
+          const raw = localStorage.getItem('lirios15');
+          if (!raw) return [];
+          const arr = JSON.parse(raw);
+          if (!Array.isArray(arr)) return [];
+          const valid = [];
+          arr.forEach(idx => {
+            const n = Number(idx);
+            if (Number.isInteger(n) && n >= 0 && n < MENSAJES.length && valid.indexOf(n) === -1) {
+              valid.push(n);
+            }
+          });
+          return valid;
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveOpenedLilies(arr) {
+        try {
+          if (isSimRamo) {
+            simOpenedLilies = arr.slice();
+            return;
+          }
+          localStorage.setItem('lirios15', JSON.stringify(arr));
+        } catch (e) {}
+      }
+
+      function markLilyOpened(idx) {
+        try {
+          if (idx < 0 || idx >= MENSAJES.length) return;
+          const opened = getOpenedLilies();
+          if (opened.indexOf(idx) === -1) {
+            opened.push(idx);
+            opened.sort((a, b) => a - b);
+            saveOpenedLilies(opened);
+          }
+          updateRamoCornerUI();
+        } catch (e) {}
+      }
+
+      function hasSeenRamoTarjeta() {
+        try {
+          if (isSimRamo) return simTarjetaVista;
+          return localStorage.getItem('ramo_tarjeta_vista') === '1';
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function markRamoTarjetaSeen() {
+        try {
+          if (isSimRamo) {
+            simTarjetaVista = true;
+            return;
+          }
+          localStorage.setItem('ramo_tarjeta_vista', '1');
+        } catch (e) {}
+      }
+
+      function updateRamoCornerUI() {
+        try {
+          if (!cornerBtn) return;
+          const unlocked = isRamoDesbloqueado();
+          if (!unlocked || !started) {
+            cornerBtn.style.display = 'none';
+            return;
+          }
+          const count = getOpenedLilies().length;
+          const nextLabel = count >= MENSAJES.length
+            ? `🌸 Mis 15 lirios · ${MENSAJES.length}/${MENSAJES.length} ✓`
+            : `🌸 Mis 15 lirios · ${count}/${MENSAJES.length}`;
+          if (cornerText && cornerText.textContent !== nextLabel) {
+            cornerText.textContent = nextLabel;
+          }
+          if (count >= MENSAJES.length) {
+            cornerBtn.classList.add('complete');
+          } else {
+            cornerBtn.classList.remove('complete');
+          }
+          if (cornerBtn.style.display !== 'inline-flex') {
+            cornerBtn.style.display = 'inline-flex';
+          }
+        } catch (e) {}
+      }
+
+      function triggerRamoCornerHighlight() {
+        try {
+          if (!cornerBtn) return;
+          cornerBtn.classList.remove('highlight-pulse');
+          void cornerBtn.offsetWidth;
+          cornerBtn.classList.add('highlight-pulse');
+          setTimeout(() => {
+            try { cornerBtn.classList.remove('highlight-pulse'); } catch (e) {}
+          }, 2700);
+        } catch (e) {}
+      }
+
+      function buildWelcomePetals() {
+        try {
+          if (petalsBuilt || !welcomePetals) return;
+          petalsBuilt = true;
+          const colors = [
+            'linear-gradient(135deg, rgba(255,220,238,0.85), rgba(244,114,182,0.75))',
+            'linear-gradient(135deg, rgba(224,242,254,0.85), rgba(125,211,252,0.75))',
+            'linear-gradient(135deg, rgba(252,231,243,0.9), rgba(249,168,212,0.7))'
+          ];
+          for (let i = 0; i < 14; i++) {
+            const p = document.createElement('span');
+            p.className = 'ramo-petal';
+            const size = 9 + Math.random() * 8;
+            p.style.width = size + 'px';
+            p.style.height = (size * 1.35) + 'px';
+            p.style.left = (4 + Math.random() * 92) + '%';
+            p.style.background = colors[i % colors.length];
+            p.style.animationDuration = (8 + Math.random() * 6) + 's';
+            p.style.animationDelay = (-Math.random() * 10) + 's';
+            p.style.setProperty('--drift', ((Math.random() - 0.5) * 80).toFixed(0) + 'px');
+            p.style.setProperty('--rot', (180 + Math.random() * 240).toFixed(0) + 'deg');
+            welcomePetals.appendChild(p);
+          }
+        } catch (e) {}
+      }
+
+      function showRamoWelcomeModal() {
+        try {
+          if (!welcomeOverlay || hasSeenRamoTarjeta() || !isRamoDesbloqueado() || !started) return;
+          markRamoTarjetaSeen();
+          buildWelcomePetals();
+
+          if (welcomeBody) {
+            welcomeBody.textContent = isRamoDiaEspecial()
+              ? 'Hoy es un día especial. Cumples 15 años y hice algo para ti: 15 lirios, uno por cada año. Cada uno guarda un mensaje 🌸'
+              : 'Hice algo para ti: 15 lirios, uno por cada año que cumpliste. Cada uno guarda un mensaje 🌸';
+          }
+
+          welcomeOverlay.classList.add('open');
+          try { bell(); } catch (e) {}
+
+          requestAnimationFrame(() => {
+            welcomeOverlay.style.opacity = '1';
+          });
+          if (welcomeCard && window.gsap && typeof gsap.fromTo === 'function') {
+            gsap.killTweensOf(welcomeCard);
+            gsap.fromTo(welcomeCard, { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.65, ease: 'power2.out' });
+          }
+        } catch (e) {}
+      }
+
+      function closeRamoWelcomeModal(afterClose) {
+        try {
+          if (!welcomeOverlay) {
+            if (typeof afterClose === 'function') afterClose();
+            return;
+          }
+          if (window.gsap && typeof gsap.killTweensOf === 'function') {
+            gsap.killTweensOf(welcomeOverlay);
+            if (welcomeCard) gsap.killTweensOf(welcomeCard);
+          }
+          welcomeOverlay.style.opacity = '0';
+          setTimeout(() => {
+            try {
+              welcomeOverlay.classList.remove('open');
+              welcomeOverlay.style.opacity = '';
+              if (welcomeCard) {
+                welcomeCard.style.opacity = '';
+                welcomeCard.style.transform = '';
+              }
+              if (typeof afterClose === 'function') afterClose();
+            } catch (e) {}
+          }, 320);
+        } catch (e) {}
+      }
+
+      function renderRamoDots(opened) {
+        try {
+          if (!cardDots) return;
+          cardDots.innerHTML = '';
+          for (let i = 0; i < MENSAJES.length; i++) {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'ramo-dot' +
+              (opened.indexOf(i) !== -1 ? ' opened' : '') +
+              (i === currentCardIdx ? ' active' : '');
+            dot.setAttribute('aria-label', 'Lirio ' + (i + 1));
+            dot.addEventListener('click', ev => {
+              ev.stopPropagation();
+              goToRamoCard(i);
+            });
+            cardDots.appendChild(dot);
+          }
+        } catch (e) {}
+      }
+
+      function renderRamoCard(direction) {
+        try {
+          markLilyOpened(currentCardIdx);
+          const opened = getOpenedLilies();
+
+          if (cardBadge) {
+            cardBadge.textContent = currentCardIdx === MENSAJES.length - 1
+              ? `Lirio ${currentCardIdx + 1} · Dorado ✦`
+              : `Lirio ${currentCardIdx + 1} ✦`;
+          }
+          if (cardStage) {
+            if (currentCardIdx === MENSAJES.length - 1) {
+              cardStage.classList.add('golden-lily');
+            } else {
+              cardStage.classList.remove('golden-lily');
+            }
+            if (direction && window.gsap && typeof gsap.fromTo === 'function') {
+              gsap.fromTo(
+                cardStage,
+                { opacity: 0.35, x: direction > 0 ? 18 : -18 },
+                { opacity: 1, x: 0, duration: 0.25, ease: 'power2.out' }
+              );
+            }
+          }
+          if (cardText) cardText.textContent = MENSAJES[currentCardIdx];
+          if (cardCounter) cardCounter.textContent = `${currentCardIdx + 1} / ${MENSAJES.length} ✦`;
+          if (cardsSub) {
+            cardsSub.textContent = opened.length >= MENSAJES.length
+              ? `15 de 15 abiertos ✓`
+              : `${opened.length} de ${MENSAJES.length} abiertos`;
+          }
+          if (prevBtn) prevBtn.disabled = currentCardIdx <= 0;
+          if (nextBtn) nextBtn.disabled = currentCardIdx >= MENSAJES.length - 1;
+
+          renderRamoDots(opened);
+        } catch (e) {}
+      }
+
+      function goToRamoCard(nextIdx) {
+        try {
+          const clamped = clamp(nextIdx, 0, MENSAJES.length - 1);
+          if (clamped === currentCardIdx) return;
+          const dir = clamped > currentCardIdx ? 1 : -1;
+          currentCardIdx = clamped;
+          renderRamoCard(dir);
+        } catch (e) {}
+      }
+
+      function openRamoCardsModal() {
+        try {
+          if (!cardsOverlay) return;
+          const opened = getOpenedLilies();
+          let startIdx = 0;
+          if (opened.length > 0 && opened.length < MENSAJES.length) {
+            for (let i = 0; i < MENSAJES.length; i++) {
+              if (opened.indexOf(i) === -1) {
+                startIdx = i;
+                break;
+              }
+            }
+          }
+          currentCardIdx = startIdx;
+          renderRamoCard(0);
+
+          cardsOverlay.classList.add('open');
+          requestAnimationFrame(() => {
+            cardsOverlay.style.opacity = '1';
+          });
+        } catch (e) {}
+      }
+
+      function closeRamoCardsModal() {
+        try {
+          if (!cardsOverlay) return;
+          cardsOverlay.style.opacity = '0';
+          setTimeout(() => {
+            try {
+              cardsOverlay.classList.remove('open');
+              cardsOverlay.style.opacity = '';
+            } catch (e) {}
+          }, 280);
+        } catch (e) {}
+      }
+
+      function openRamoFeature() {
+        try {
+          openRamoCardsModal();
+        } catch (e) {}
+      }
+
+      if (cornerBtn) {
+        cornerBtn.addEventListener('click', e => {
+          try {
+            e.stopPropagation();
+            openRamoFeature();
+          } catch (err) {}
+        });
+      }
+
+      if (welcomeOpenBtn) {
+        welcomeOpenBtn.addEventListener('click', e => {
+          try {
+            e.stopPropagation();
+            closeRamoWelcomeModal(() => openRamoFeature());
+          } catch (err) {}
+        });
+      }
+
+      if (welcomeLaterBtn) {
+        welcomeLaterBtn.addEventListener('click', e => {
+          try {
+            e.stopPropagation();
+            closeRamoWelcomeModal(() => triggerRamoCornerHighlight());
+          } catch (err) {}
+        });
+      }
+
+      if (cardsCloseBtn) {
+        cardsCloseBtn.addEventListener('click', e => {
+          try {
+            e.stopPropagation();
+            closeRamoCardsModal();
+          } catch (err) {}
+        });
+      }
+
+      if (cardsOverlay) {
+        cardsOverlay.addEventListener('click', e => {
+          try {
+            if (e.target === cardsOverlay) closeRamoCardsModal();
+          } catch (err) {}
+        });
+      }
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', e => {
+          try {
+            e.stopPropagation();
+            goToRamoCard(currentCardIdx - 1);
+          } catch (err) {}
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', e => {
+          try {
+            e.stopPropagation();
+            goToRamoCard(currentCardIdx + 1);
+          } catch (err) {}
+        });
+      }
+
+      // Deslizar horizontal en la cartita
+      if (cardStage) {
+        let swipeActive = false;
+        let swipeStartX = 0;
+        let swipeStartY = 0;
+        let swipeLastX = 0;
+        let swipeLastY = 0;
+
+        cardStage.addEventListener('pointerdown', e => {
+          try {
+            swipeActive = true;
+            swipeStartX = e.clientX;
+            swipeStartY = e.clientY;
+            swipeLastX = e.clientX;
+            swipeLastY = e.clientY;
+          } catch (err) {}
+        });
+
+        cardStage.addEventListener('pointermove', e => {
+          try {
+            if (!swipeActive) return;
+            swipeLastX = e.clientX;
+            swipeLastY = e.clientY;
+          } catch (err) {}
+        });
+
+        const handleSwipeEnd = () => {
+          try {
+            if (!swipeActive) return;
+            swipeActive = false;
+            const dx = swipeLastX - swipeStartX;
+            const dy = swipeLastY - swipeStartY;
+            if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
+              if (dx < 0) {
+                goToRamoCard(currentCardIdx + 1);
+              } else {
+                goToRamoCard(currentCardIdx - 1);
+              }
+            }
+          } catch (err) {}
+        };
+
+        cardStage.addEventListener('pointerup', handleSwipeEnd);
+        cardStage.addEventListener('pointercancel', handleSwipeEnd);
+      }
+
+      // Navegación con teclado cuando está abierto
+      window.addEventListener('keydown', e => {
+        try {
+          if (!cardsOverlay || !cardsOverlay.classList.contains('open')) return;
+          if (e.key === 'ArrowLeft') goToRamoCard(currentCardIdx - 1);
+          else if (e.key === 'ArrowRight') goToRamoCard(currentCardIdx + 1);
+          else if (e.key === 'Escape') closeRamoCardsModal();
+        } catch (err) {}
+      });
+
+      function checkRamoUnlock() {
+        try {
+          const unlocked = isRamoDesbloqueado();
+          if (unlocked && !wasRamoUnlocked) {
+            wasRamoUnlocked = true;
+            applyRamoIntroText();
+            if (started) {
+              updateRamoCornerUI();
+              if (cornerBtn) {
+                cornerBtn.classList.remove('live-enter');
+                void cornerBtn.offsetWidth;
+                cornerBtn.classList.add('live-enter');
+                setTimeout(() => {
+                  try { cornerBtn.classList.remove('live-enter'); } catch (e) {}
+                }, 1500);
+              }
+              try { bell(); } catch (e) {}
+              if (!hasSeenRamoTarjeta() && !welcomeScheduled) {
+                welcomeScheduled = true;
+                setTimeout(() => showRamoWelcomeModal(), 1500);
+              }
+            }
+          } else {
+            updateRamoCornerUI();
+          }
+        } catch (e) {}
+      }
+
+      onRamoEnterExperience = function() {
+        try {
+          const unlocked = isRamoDesbloqueado();
+          wasRamoUnlocked = unlocked;
+          updateRamoCornerUI();
+          if (unlocked && !hasSeenRamoTarjeta() && !welcomeScheduled) {
+            welcomeScheduled = true;
+            setTimeout(() => showRamoWelcomeModal(), 2000);
+          }
+        } catch (e) {}
+      };
+
+      setInterval(checkRamoUnlock, 1000);
+      updateRamoCornerUI();
+    } catch (e) {}
+  })();
+
+  /* ==========================================================
      6. INTERACCIÓN SLOW-MOTION CON EL RATÓN (CERO ENGANCHE)
      ========================================================== */
   let isPointerDown = false;
@@ -2206,6 +3182,11 @@
     // Visibilidad del botón de deseo
     try {
       if (typeof updateWishBtnVisibility === 'function') updateWishBtnVisibility();
+    } catch (e) {}
+
+    // Fase 1: Esquina y emergente del ramo
+    try {
+      if (typeof onRamoEnterExperience === 'function') onRamoEnterExperience();
     } catch (e) {}
 
     const introEl = $('intro');
