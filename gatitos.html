@@ -245,6 +245,14 @@ h2 { margin: 2px 4px 8px; }
   .r2 { right: -92px; top: -100px; }
 }
 </style>
+<style>
+#back { position: absolute; top: 12px; left: 12px; display: flex; align-items: center; gap: 5px; height: 38px; padding: 0 12px 0 8px; border: 1.5px solid #f4a6c4; border-radius: 20px; background: #fff7fa; box-shadow: 0 3px 0 #f4a6c4; color: #9c3d68; font: italic 600 17px 'Cormorant Garamond', Georgia, serif; text-decoration: none; transition: transform .2s; }
+#back svg { width: 28px; height: 25px; }
+#back:hover { transform: translateY(-2px) rotate(-4deg); }
+#back:active { transform: translateY(2px); box-shadow: 0 1px 0 #f4a6c4; }
+#back:focus-visible { outline: 3px solid #c94f83; outline-offset: 2px; }
+@media (max-width: 420px) { #back { width: 40px; height: 40px; padding: 0; justify-content: center; } #back span { display: none; } }
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -256,6 +264,10 @@ h2 { margin: 2px 4px 8px; }
 <g id="boton"><path d="M0 0Q6-40 0-70" fill="none" stroke="#7e9e65" stroke-width="7"/><path d="M0-66C-24-84-16-126 2-150C20-124 24-86 0-66Z" fill="url(#t2)" stroke="#d77ca2"/><path d="M0-68Q-8-108 2-145M0-68Q12-104 4-142" fill="none" stroke="#c94f83" opacity=".6"/></g>
 </defs></svg><svg class="ramo r1" viewBox="-200 -200 400 400" aria-hidden="true"><use href="#hojaL" transform="translate(0 60) rotate(-62) scale(1.15)"/><use href="#hojaL" transform="translate(10 60) rotate(8) scale(1.2)"/><use href="#hojaL" transform="translate(0 50) rotate(58) scale(1)"/><use href="#hojaL" transform="translate(-10 50) rotate(125) scale(0.9)"/><use href="#boton" transform="translate(20 -10) rotate(-28) scale(1)"/><use href="#boton" transform="translate(60 20) rotate(52) scale(0.85)"/><use href="#flor" transform="translate(-45 25) rotate(-18) scale(1)"/><use href="#flor" transform="translate(62 -48) rotate(22) scale(0.72)"/><use href="#flor" transform="translate(52 82) rotate(48) scale(0.6)"/></svg><svg class="ramo r2" viewBox="-200 -200 400 400" aria-hidden="true"><use href="#hojaL" transform="translate(0 60) rotate(-62) scale(1.15)"/><use href="#hojaL" transform="translate(10 60) rotate(8) scale(1.2)"/><use href="#hojaL" transform="translate(0 50) rotate(58) scale(1)"/><use href="#hojaL" transform="translate(-10 50) rotate(125) scale(0.9)"/><use href="#boton" transform="translate(20 -10) rotate(-28) scale(1)"/><use href="#boton" transform="translate(60 20) rotate(52) scale(0.85)"/><use href="#flor" transform="translate(-45 25) rotate(-18) scale(1)"/><use href="#flor" transform="translate(62 -48) rotate(22) scale(0.72)"/><use href="#flor" transform="translate(52 82) rotate(48) scale(0.6)"/></svg>
 <main class="card">
+  <a id="back" href="index.html" aria-label="Volver a la galaxia" title="Volver a la galaxia">
+    <svg viewBox="0 0 32 28" aria-hidden="true"><path d="M3 17C3 12 4 7 6 3L12 8Q16 7 20 8L26 3C28 7 29 12 29 17C29 23 23 26 16 26S3 23 3 17Z" fill="#b7ac9e" stroke="#4e2c12" stroke-width="2" stroke-linejoin="round"/><path d="M9 15q2-3 4 0M19 15q2-3 4 0M13 19q1.5 2 3 0q1.5 2 3 0" fill="none" stroke="#4e2c12" stroke-width="1.6" stroke-linecap="round"/><path d="M6 19h3M23 19h3" stroke="#f7a3b8" stroke-width="2.5" stroke-linecap="round"/></svg>
+    <span>volver</span>
+  </a>
   <button id="pause" type="button" aria-label="Pausar">❚❚</button>
   <h1>Para ti ✦</h1>
   <svg id="stage" viewBox="-40 0 550 300" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Dos gatitos">
