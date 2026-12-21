@@ -303,6 +303,41 @@
     50%      { opacity: 1;  transform: scale(1.25); }
   }
 
+  #gatitosCornerBtn {
+    position: fixed;
+    top: calc(14px + env(safe-area-inset-top, 0px));
+    left: calc(14px + env(safe-area-inset-left, 0px));
+    z-index: 11;
+    display: none;
+    width: 64px;
+    height: 54px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(244, 114, 182, 0.48);
+    border-radius: 20px;
+    background: rgba(16, 10, 28, 0.74);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 0 16px rgba(244, 114, 182, 0.22), inset 0 0 12px rgba(251, 191, 36, 0.08);
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.3s ease;
+  }
+  #gatitosCornerBtn:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 22px rgba(244, 114, 182, 0.36), inset 0 0 12px rgba(251, 191, 36, 0.12);
+  }
+  #gatitosCornerBtn:active {
+    transform: scale(0.94);
+  }
+  #gatitosCornerBtn img {
+    display: block;
+    width: 54px;
+    height: 38px;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.3));
+    pointer-events: none;
+  }
+
   /* ========== MODAL GLASSMORPHISM: ESCRIBE TU DESEO ========== */
   #wishOverlay {
     position: fixed;
@@ -1147,6 +1182,7 @@
   body.love-book-active #ramo3dHint,
   body.love-book-active #hint,
   body.love-book-active #wishBtnGroup,
+  body.love-book-active #gatitosCornerBtn,
   body.love-book-active #ramoMessageOverlay {
     display: none !important;
   }
@@ -2003,6 +2039,10 @@
 <div id="countdown1111"></div>
 <div id="flash1111"></div>
 <div id="msg1111"></div>
+
+<a id="gatitosCornerBtn" href="gatitos.html" aria-label="Ver los gatitos" title="Ver los gatitos">
+  <img src="gatitos_btn.png" alt="">
+</a>
 
 <!-- Fase 1: Botón esquina permanente del ramo -->
 <button id="ramoCornerBtn" type="button" aria-label="Ver tu libro">
@@ -2916,6 +2956,7 @@
   const flashEl = $('flash1111');
   const msgEl = $('msg1111');
   const wishBtnGroupEl = $('wishBtnGroup');
+  const gatitosCornerBtnEl = $('gatitosCornerBtn');
   const wishBtnEl = $('wishBtn');
   const wishBtnTextEl = $('wishBtnText');
   const wishesListBtnEl = $('wishesListBtn');
@@ -2926,6 +2967,9 @@
 
   // Muestra / oculta el grupo de botones de deseo y ajusta su estilo
   function updateWishBtnVisibility() {
+    if (gatitosCornerBtnEl) {
+      gatitosCornerBtnEl.style.display = started && !ramoActivo ? 'inline-flex' : 'none';
+    }
     if (!wishBtnGroupEl) return;
     if (started && !ramoActivo) {
       wishBtnGroupEl.style.display = 'inline-flex';
@@ -3183,6 +3227,7 @@
     // stopPropagation en botones y ventanas para no mover galaxia ni crear lirios
     const stopElements = [
       $('wishBtnGroup'),
+      gatitosCornerBtnEl,
       wishBtn,
       wishesListBtn,
       wishOverlay,
@@ -4330,6 +4375,7 @@
         lilies.length = 0; floatingTexts.length = 0; wishOrbs.length = 0; goldenRipples.length = 0; lx.clearRect(0, 0, W, H);
         const h = $('hint'); if (h) h.classList.remove('on');
         if (wishBtnGroupEl) wishBtnGroupEl.style.display = 'none';
+        if (gatitosCornerBtnEl) gatitosCornerBtnEl.style.display = 'none';
         if (!isSimRamo) {
           try {
             const a = JSON.parse(localStorage.getItem('ramo_orden') || '[]');
@@ -4899,6 +4945,7 @@
         lx.clearRect(0, 0, W, H);
         const h = $('hint'); if (h) h.classList.remove('on');
         if (wishBtnGroupEl) wishBtnGroupEl.style.display = 'none';
+        if (gatitosCornerBtnEl) gatitosCornerBtnEl.style.display = 'none';
         if (cornerBtn) cornerBtn.style.display = 'none';
         if (hudBottom) hudBottom.style.display = 'none';
         if (title) {

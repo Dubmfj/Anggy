@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f9cddd">
+<title>Para ti ✦</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --card: #181b24;
+  --line: #2b2f3b;
+  --blue: #93c5fd;
+  --pink: #f9a8d4;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: radial-gradient(ellipse at 50% 0, #211a3a, #0e1016 62%) #0e1016;
+  color: #e7e9ee;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  padding: max(14px, env(safe-area-inset-top)) 14px max(20px, env(safe-area-inset-bottom));
+}
+
+body.in-frame {
+  padding: 8px 10px 14px;
+  background: transparent;
+}
+
+.card {
+  position: relative;
+  align-self: flex-start;
+  width: min(460px, 100%);
+  padding: 12px 16px 16px;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background: var(--card);
+  box-shadow: 0 20px 60px #0008;
+}
+
+h1 {
+  margin: 6px 0 0;
+  background: linear-gradient(90deg, var(--pink), #fff, var(--blue));
+  background-clip: text;
+  color: transparent;
+  font: italic 600 28px 'Cormorant Garamond', Georgia, serif;
+  text-align: center;
+  -webkit-background-clip: text;
+}
+
+#stage {
+  display: block;
+  width: 100%;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#L,
+#R {
+  cursor: pointer;
+}
+
+#pause {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: #ffffff14;
+  color: #fff;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+h2 {
+  margin: 6px 4px 10px;
+  color: #cfd3dc;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.opt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 9px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #1d212b;
+  color: #aab0bd;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.opt input {
+  display: grid;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border: 2px solid #6b7280;
+  border-radius: 50%;
+  appearance: none;
+  place-content: center;
+  -webkit-appearance: none;
+}
+
+.opt input:checked {
+  border-color: var(--blue);
+}
+
+.opt input:checked::after {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--blue);
+  content: '';
+}
+
+.opt:has(input:checked) {
+  border-color: var(--blue);
+  background: #2a3646;
+  color: #fff;
+}
+
+.sw {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 4px;
+  color: #cfd3dc;
+  cursor: pointer;
+}
+
+.sw input {
+  display: none;
+}
+
+.sw span {
+  position: relative;
+  width: 48px;
+  height: 28px;
+  border-radius: 14px;
+  background: #3a3f4c;
+  transition: .25s;
+}
+
+.sw span::after {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #14161c;
+  content: '';
+  transition: .25s;
+}
+
+.sw input:checked + span {
+  background: var(--blue);
+}
+
+.sw input:checked + span::after {
+  left: 23px;
+}
+
+.tip {
+  margin: 10px 0 0;
+  color: #8d93a3;
+  font: italic 15px 'Cormorant Garamond', Georgia, serif;
+  text-align: center;
+}
+
+.fh {
+  animation: fh 2.6s ease-out forwards;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes fh {
+  0% { opacity: 0; transform: translate(0, 0) scale(.4); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx, 0), -42px) scale(1.2); }
+}
+
+.cheek {
+  transition: opacity .2s;
+}
+
+.noblush .cheek {
+  opacity: 0 !important;
+}
+</style>
+<style>
+/* Versión rosado pastel con lirios */
+:root { --card: #ffe3ee; --line: #f4b6cd; --blue: #e0679a; --pink: #c94f83; }
+html, body { background: radial-gradient(ellipse at 50% 0, #fff6fa, #f9cddd 70%) #f9cddd; color: #6b2f49; }
+body.in-frame { background: transparent; }
+.card { box-shadow: 0 20px 50px #b0416b33; }
+h1 { background-image: linear-gradient(90deg, #c94f83, #9c3d68); }
+h2, .sw, .tip { color: #7d3b58; }
+#pause { background: #fff9; color: #9c3d68; }
+.opt { background: #fff7fa; color: #86506a; }
+.opt:has(input:checked) { background: #ffd0e1; color: #5c2340; }
+.sw span { background: #e3bccb; }
+.sw span::after { background: #fff; }
+</style>
+<style>
+body { padding-top: max(56px, env(safe-area-inset-top)); padding-bottom: 130px; overflow-x: hidden; }
+.card { z-index: 1; }
+.ramo { position: fixed; z-index: 0; width: clamp(250px, 40vw, 500px); pointer-events: none; filter: drop-shadow(0 6px 8px #9c3d6833); }
+.r1 { left: -70px; bottom: -70px; }
+.r2 { right: -80px; top: -90px; transform: rotate(180deg); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="t1" cx="0" cy="0" r="112" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#dfe9a9"/><stop offset=".22" stop-color="#e8659b"/><stop offset=".6" stop-color="#f9b7d0"/><stop offset="1" stop-color="#fff8fa"/></radialGradient>
+<radialGradient id="t2" cx="0" cy="0" r="118" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#c6da8c"/><stop offset=".25" stop-color="#d9528a"/><stop offset=".7" stop-color="#f4a6c4"/><stop offset="1" stop-color="#ffeef4"/></radialGradient>
+<linearGradient id="hoja" x1="0" x2="1"><stop offset="0" stop-color="#6f9462"/><stop offset=".5" stop-color="#a9c791"/><stop offset="1" stop-color="#7a9e6a"/></linearGradient>
+<g id="flor"><g transform="rotate(60)"><path d="M-5 0C-13.5 -22.400000000000002 -27 -61.60000000000001 -10.8 -89.60000000000001Q-2.7 -100.8 4 -112Q4.05 -98.56 12.15 -86.24000000000001C27 -58.24 13.5 -22.400000000000002 5 0Z" fill="url(#t2)" stroke="#d77ca2" stroke-width=".9"/><path d="M0 -4Q4 -56.0 3 -104.16000000000001" fill="none" stroke="#c94f83" stroke-width="2.2" stroke-linecap="round" opacity=".6"/><path d="M-3 -8Q-12.15 -56.0 -3 -98.56" fill="none" stroke="#d9709c" stroke-width=".8" opacity=".55"/><path d="M3 -8Q12.15 -56.0 3 -98.56" fill="none" stroke="#d9709c" stroke-width=".8" opacity=".55"/><circle cx="-5.0" cy="-22.5" r="1.1" fill="#a8225c" opacity=".7"/><circle cx="-6.5" cy="-20.9" r="1.1" fill="#a8225c" opacity=".7"/><circle cx="7.9" cy="-52.9" r="1.5" fill="#a8225c" opacity=".7"/><circle cx="-5.3" cy="-41.4" r="1.0" fill="#a8225c" opacity=".7"/><circle cx="-6.2" cy="-22.6" r="0.9" fill="#a8225c" opacity=".7"/><circle cx="8.1" cy="-54.1" r="1.6" fill="#a8225c" opacity=".7"/><circle cx="5.7" cy="-26.4" r="1.0" fill="#a8225c" opacity=".7"/><circle cx="2.4" cy="-49.9" r="1.6" fill="#a8225c" opacity=".7"/></g><g transform="rotate(180)"><path d="M-5 0C-13.5 -22.400000000000002 -27 -61.60000000000001 -10.8 -89.60000000000001Q-2.7 -100.8 4 -112Q4.05 -98.56 12.15 -86.24000000000001C27 -58.24 13.5 -22.400000000000002 5 0Z" fill="url(#t2)" stroke="#d77ca2" stroke-width=".9"/><path d="M0 -4Q4 -56.0 3 -104.16000000000001" fill="none" stroke="#c94f83" stroke-width="2.2" stroke-linecap="round" opacity=".6"/><path d="M-3 -8Q-12.15 -56.0 -3 -98.56" fill="none" stroke="#d9709c" stroke-width=".8" opacity=".55"/><path d="M3 -8Q12.15 -56.0 3 -98.56" fill="none" stroke="#d9709c" stroke-width=".8" opacity=".55"/><circle cx="7.2" cy="-21.8" r="1.4" fill="#a8225c" opacity=".7"/><circle cx="3.2" cy="-40.1" r="0.9" fill="#a8225c" opacity=".7"/><circle cx="-0.5" cy="-21.9" r="1.7" fill="#a8225c" opacity=".7"/><circle cx="6.9" cy="-41.9" r="1.0" fill="#a8225c" opacity=".7"/><circle cx="7.7" cy="-43.0" r="1.7" fill="#a8225c" opacity=".7"/><circle cx="6.6" cy="-40.2" r="1.2" fill="#a8225c" opacity=".7"/><circle cx="1.9" cy="-36.8" r="0.9" fill="#a8225c" opacity=".7"/><circle cx="-3.7" cy="-53.4" r="0.7" fill="#a8225c" opacity=".7"/></g><g transform="rotate(300)"><path d="M-5 0C-13.5 -22.400000000000002 -27 -61.60000000000001 -10.8 -89.60000000000001Q-2.7 -100.8 4 -112Q4.05 -98.56 12.15 -86.24000000000001C27 -58.24 13.5 -22.400000000000002 5 0Z" fill="url(#t2)" stroke="#d77ca2" stroke-width=".9"/><path d="M0 -4Q4 -56.0 3 -104.16000000000001" fill="none" stroke="#c94f83" stroke-width="2.2" stroke-linecap="round" opacity=".6"/><path d="M-3 -8Q-12.15 -56.0 -3 -98.56" fill="none" stroke="#d9709c" stroke-width=".8" opacity=".55"/><path d="M3 -8Q12.15 -56.0 3 -98.56" fill="none" stroke="#d9709c" stroke-width=".8" opacity=".55"/><circle cx="-8.6" cy="-45.3" r="1.0" fill="#a8225c" opacity=".7"/><circle cx="0.7" cy="-38.5" r="1.1" fill="#a8225c" opacity=".7"/><circle cx="9.4" cy="-26.5" r="1.2" fill="#a8225c" opacity=".7"/><circle cx="-5.6" cy="-45.6" r="1.0" fill="#a8225c" opacity=".7"/><circle cx="-2.7" cy="-50.6" r="1.1" fill="#a8225c" opacity=".7"/><circle cx="1.1" cy="-57.4" r="0.8" fill="#a8225c" opacity=".7"/><circle cx="-8.3" cy="-28.0" r="1.5" fill="#a8225c" opacity=".7"/><circle cx="2.2" cy="-28.4" r="1.1" fill="#a8225c" opacity=".7"/></g><g transform="rotate(0)"><path d="M-5 0C-21.0 -20.8 -42 -57.2 -16.8 -83.2Q-4.2 -93.60000000000001 4 -104Q6.3 -91.52 18.900000000000002 -80.08C42 -54.08 21.0 -20.8 5 0Z" fill="url(#t1)" stroke="#d77ca2" stroke-width=".9"/><path d="M0 -4Q4 -52.0 3 -96.72" fill="none" stroke="#c94f83" stroke-width="2.2" stroke-linecap="round" opacity=".6"/><path d="M-3 -8Q-18.900000000000002 -52.0 -3 -91.52" fill="none" stroke="#d9709c" stroke-width=".8" opacity=".55"/><path d="M3 -8Q18.900000000000002 -52.0 3 -91.52" fill="none" stroke="#d9709c" stroke-width=".8" opacity=".55"/><circle cx="-9.5" cy="-36.0" r="0.7" fill="#a8225c" opacity=".7"/><circle cx="5.8" cy="-53.1" r="1.8" fill="#a8225c" opacity=".7"/><circle cx="6.9" cy="-55.6" r="0.7" fill="#a8225c" opacity=".7"/><circle cx="-6.2" cy="-55.9" r="1.6" fill="#a8225c" opacity=".7"/><circle cx="-2.6" cy="-55.0" r="1.4" fill="#a8225c" opacity=".7"/><circle cx="9.3" cy="-29.5" r="0.9" fill="#a8225c" opacity=".7"/><circle cx="-1.6" cy="-23.3" r="1.1" fill="#a8225c" opacity=".7"/><circle cx="13.6" cy="-31.0" r="0.7" fill="#a8225c" opacity=".7"/><circle cx="-13.4" cy="-24.6" r="1.6" fill="#a8225c" opacity=".7"/><circle cx="-4.0" cy="-29.4" r="0.8" fill="#a8225c" opacity=".7"/><circle cx="14.2" cy="-34.6" r="0.9" fill="#a8225c" opacity=".7"/><circle cx="-13.0" cy="-20.2" r="0.9" fill="#a8225c" opacity=".7"/><circle cx="5.2" cy="-23.9" r="0.7" fill="#a8225c" opacity=".7"/><circle cx="-0.3" cy="-27.8" r="1.8" fill="#a8225c" opacity=".7"/></g><g transform="rotate(120)"><path d="M-5 0C-21.0 -20.8 -42 -57.2 -16.8 -83.2Q-4.2 -93.60000000000001 4 -104Q6.3 -91.52 18.900000000000002 -80.08C42 -54.08 21.0 -20.8 5 0Z" fill="url(#t1)" stroke="#d77ca2" stroke-width=".9"/><path d="M0 -4Q4 -52.0 3 -96.72" fill="none" stroke="#c94f83" stroke-width="2.2" stroke-linecap="round" opacity=".6"/><path d="M-3 -8Q-18.900000000000002 -52.0 -3 -91.52" fill="none" stroke="#d9709c" stroke-width=".8" opacity=".55"/><path d="M3 -8Q18.900000000000002 -52.0 3 -91.52" fill="none" stroke="#d9709c" stroke-width=".8" opacity=".55"/><circle cx="-11.1" cy="-38.7" r="1.6" fill="#a8225c" opacity=".7"/><circle cx="-2.7" cy="-56.7" r="1.2" fill="#a8225c" opacity=".7"/><circle cx="-7.6" cy="-34.1" r="0.7" fill="#a8225c" opacity=".7"/><circle cx="-2.3" cy="-27.7" r="1.7" fill="#a8225c" opacity=".7"/><circle cx="9.7" cy="-37.5" r="0.7" fill="#a8225c" opacity=".7"/><circle cx="-7.2" cy="-27.5" r="0.9" fill="#a8225c" opacity=".7"/><circle cx="-7.9" cy="-52.1" r="0.9" fill="#a8225c" opacity=".7"/><circle cx="-13.2" cy="-54.4" r="1.3" fill="#a8225c" opacity=".7"/><circle cx="14.4" cy="-33.8" r="1.7" fill="#a8225c" opacity=".7"/><circle cx="4.5" cy="-49.0" r="1.5" fill="#a8225c" opacity=".7"/><circle cx="-0.2" cy="-21.6" r="0.9" fill="#a8225c" opacity=".7"/><circle cx="11.0" cy="-53.3" r="1.7" fill="#a8225c" opacity=".7"/><circle cx="-4.8" cy="-43.8" r="1.6" fill="#a8225c" opacity=".7"/><circle cx="4.2" cy="-49.9" r="1.3" fill="#a8225c" opacity=".7"/></g><g transform="rotate(240)"><path d="M-5 0C-21.0 -20.8 -42 -57.2 -16.8 -83.2Q-4.2 -93.60000000000001 4 -104Q6.3 -91.52 18.900000000000002 -80.08C42 -54.08 21.0 -20.8 5 0Z" fill="url(#t1)" stroke="#d77ca2" stroke-width=".9"/><path d="M0 -4Q4 -52.0 3 -96.72" fill="none" stroke="#c94f83" stroke-width="2.2" stroke-linecap="round" opacity=".6"/><path d="M-3 -8Q-18.900000000000002 -52.0 -3 -91.52" fill="none" stroke="#d9709c" stroke-width=".8" opacity=".55"/><path d="M3 -8Q18.900000000000002 -52.0 3 -91.52" fill="none" stroke="#d9709c" stroke-width=".8" opacity=".55"/><circle cx="4.5" cy="-44.9" r="1.0" fill="#a8225c" opacity=".7"/><circle cx="12.4" cy="-55.5" r="0.8" fill="#a8225c" opacity=".7"/><circle cx="13.8" cy="-55.7" r="1.4" fill="#a8225c" opacity=".7"/><circle cx="-13.4" cy="-53.2" r="0.8" fill="#a8225c" opacity=".7"/><circle cx="13.8" cy="-44.2" r="0.8" fill="#a8225c" opacity=".7"/><circle cx="-9.8" cy="-42.9" r="1.3" fill="#a8225c" opacity=".7"/><circle cx="7.2" cy="-54.4" r="0.9" fill="#a8225c" opacity=".7"/><circle cx="-14.6" cy="-54.2" r="0.7" fill="#a8225c" opacity=".7"/><circle cx="11.1" cy="-22.5" r="1.6" fill="#a8225c" opacity=".7"/><circle cx="8.3" cy="-52.4" r="1.3" fill="#a8225c" opacity=".7"/><circle cx="11.1" cy="-25.9" r="1.4" fill="#a8225c" opacity=".7"/><circle cx="-5.0" cy="-53.0" r="1.6" fill="#a8225c" opacity=".7"/><circle cx="-0.8" cy="-38.6" r="0.7" fill="#a8225c" opacity=".7"/><circle cx="-13.7" cy="-41.3" r="1.2" fill="#a8225c" opacity=".7"/></g><circle r="11" fill="#d8e6a8" opacity=".85"/><path d="M0 0Q-8.8 -30.0 -44 -40" fill="none" stroke="#b5cf8e" stroke-width="2.2"/><ellipse cx="-44" cy="-40" rx="7" ry="3" transform="rotate(-44 -44 -40)" fill="#9a4a2a"/><path d="M0 0Q-4.0 -46.5 -20 -62" fill="none" stroke="#b5cf8e" stroke-width="2.2"/><ellipse cx="-20" cy="-62" rx="7" ry="3" transform="rotate(-20 -20 -62)" fill="#9a4a2a"/><path d="M0 0Q2.0 -49.5 10 -66" fill="none" stroke="#b5cf8e" stroke-width="2.2"/><ellipse cx="10" cy="-66" rx="7" ry="3" transform="rotate(10 10 -66)" fill="#9a4a2a"/><path d="M0 0Q7.6000000000000005 -36.0 38 -48" fill="none" stroke="#b5cf8e" stroke-width="2.2"/><ellipse cx="38" cy="-48" rx="7" ry="3" transform="rotate(38 38 -48)" fill="#9a4a2a"/><path d="M0 0Q10.4 -13.5 52 -18" fill="none" stroke="#b5cf8e" stroke-width="2.2"/><ellipse cx="52" cy="-18" rx="7" ry="3" transform="rotate(52 52 -18)" fill="#9a4a2a"/><path d="M0 0Q-10.4 -7.5 -52 -10" fill="none" stroke="#b5cf8e" stroke-width="2.2"/><ellipse cx="-52" cy="-10" rx="7" ry="3" transform="rotate(-52 -52 -10)" fill="#9a4a2a"/><path d="M0 0Q8 30 34 46" fill="none" stroke="#c4d99c" stroke-width="3.5"/><circle cx="34" cy="46" r="5" fill="#8fae62"/></g>
+<g id="hojaL"><path d="M0 0C-34-60-26-150 8-215C28-145 30-65 0 0Z" fill="url(#hoja)"/><path d="M0 0Q-2-110 8-210M-8-30Q-16-110 0-175M8-30Q18-100 10-175" fill="none" stroke="#e1eecb" stroke-width="1" opacity=".7"/></g>
+<g id="boton"><path d="M0 0Q6-40 0-70" fill="none" stroke="#7e9e65" stroke-width="7"/><path d="M0-66C-24-84-16-126 2-150C20-124 24-86 0-66Z" fill="url(#t2)" stroke="#d77ca2"/><path d="M0-68Q-8-108 2-145M0-68Q12-104 4-142" fill="none" stroke="#c94f83" opacity=".6"/></g>
+</defs></svg><svg class="ramo r1" viewBox="-200 -200 400 400" aria-hidden="true"><use href="#hojaL" transform="translate(0 60) rotate(-62) scale(1.15)"/><use href="#hojaL" transform="translate(10 60) rotate(8) scale(1.2)"/><use href="#hojaL" transform="translate(0 50) rotate(58) scale(1)"/><use href="#hojaL" transform="translate(-10 50) rotate(125) scale(0.9)"/><use href="#boton" transform="translate(20 -10) rotate(-28) scale(1)"/><use href="#boton" transform="translate(60 20) rotate(52) scale(0.85)"/><use href="#flor" transform="translate(-45 25) rotate(-18) scale(1)"/><use href="#flor" transform="translate(62 -48) rotate(22) scale(0.72)"/><use href="#flor" transform="translate(52 82) rotate(48) scale(0.6)"/></svg><svg class="ramo r2" viewBox="-200 -200 400 400" aria-hidden="true"><use href="#hojaL" transform="translate(0 60) rotate(-62) scale(1.15)"/><use href="#hojaL" transform="translate(10 60) rotate(8) scale(1.2)"/><use href="#hojaL" transform="translate(0 50) rotate(58) scale(1)"/><use href="#hojaL" transform="translate(-10 50) rotate(125) scale(0.9)"/><use href="#boton" transform="translate(20 -10) rotate(-28) scale(1)"/><use href="#boton" transform="translate(60 20) rotate(52) scale(0.85)"/><use href="#flor" transform="translate(-45 25) rotate(-18) scale(1)"/><use href="#flor" transform="translate(62 -48) rotate(22) scale(0.72)"/><use href="#flor" transform="translate(52 82) rotate(48) scale(0.6)"/></svg>
+<main class="card">
+  <button id="pause" type="button" aria-label="Pausar">❚❚</button>
+  <h1>Para ti ✦</h1>
+  <svg id="stage" viewBox="-40 0 550 300" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Dos gatitos">
+    <defs><path id="h" d="M0 8C-14-4-12-16-5-16C-2-16 0-13 0-11C0-13 2-16 5-16C12-16 14-4 0 8Z"/><g id="lily"><g transform="rotate(0)"><path d="M0 0C-15-12-13-32 0-46C13-32 15-12 0 0Z" fill="#ffd3e3" stroke="#e58fb0" stroke-width="1.5"/><path d="M0-6V-30" stroke="#f3a9c4" stroke-width="2" stroke-linecap="round"/></g><g transform="rotate(60)"><path d="M0 0C-15-12-13-32 0-46C13-32 15-12 0 0Z" fill="#fff" stroke="#e58fb0" stroke-width="1.5"/><path d="M0-6V-30" stroke="#f3a9c4" stroke-width="2" stroke-linecap="round"/></g><g transform="rotate(120)"><path d="M0 0C-15-12-13-32 0-46C13-32 15-12 0 0Z" fill="#ffd3e3" stroke="#e58fb0" stroke-width="1.5"/><path d="M0-6V-30" stroke="#f3a9c4" stroke-width="2" stroke-linecap="round"/></g><g transform="rotate(180)"><path d="M0 0C-15-12-13-32 0-46C13-32 15-12 0 0Z" fill="#fff" stroke="#e58fb0" stroke-width="1.5"/><path d="M0-6V-30" stroke="#f3a9c4" stroke-width="2" stroke-linecap="round"/></g><g transform="rotate(240)"><path d="M0 0C-15-12-13-32 0-46C13-32 15-12 0 0Z" fill="#ffd3e3" stroke="#e58fb0" stroke-width="1.5"/><path d="M0-6V-30" stroke="#f3a9c4" stroke-width="2" stroke-linecap="round"/></g><g transform="rotate(300)"><path d="M0 0C-15-12-13-32 0-46C13-32 15-12 0 0Z" fill="#fff" stroke="#e58fb0" stroke-width="1.5"/><path d="M0-6V-30" stroke="#f3a9c4" stroke-width="2" stroke-linecap="round"/></g><g transform="rotate(20)"><path d="M0 0q3-9 0-18" fill="none" stroke="#a9c98f" stroke-width="1.5"/><circle cy="-19" r="2.6" fill="#c9824f"/></g><g transform="rotate(140)"><path d="M0 0q3-9 0-18" fill="none" stroke="#a9c98f" stroke-width="1.5"/><circle cy="-19" r="2.6" fill="#c9824f"/></g><g transform="rotate(260)"><path d="M0 0q3-9 0-18" fill="none" stroke="#a9c98f" stroke-width="1.5"/><circle cy="-19" r="2.6" fill="#c9824f"/></g></g></defs>
+    <g opacity=".9"><use href="#lily" transform="translate(-6 36) rotate(-15) scale(0.8)"/><use href="#lily" transform="translate(24 8) rotate(25) scale(0.45)"/><use href="#lily" transform="translate(476 38) rotate(20) scale(0.8)"/><use href="#lily" transform="translate(446 8) rotate(-20) scale(0.45)"/></g>
+    <ellipse id="shL" cx="121" cy="286" rx="86" ry="4" fill="#000" opacity=".16"/>
+    <ellipse id="shR" cx="349" cy="286" rx="90" ry="4" fill="#000" opacity=".16"/>
+    <g id="puddles" fill="#8ecbff"><ellipse cy="285" ry="5"/><ellipse cy="285" ry="5"/></g>
+    <g id="chain" fill="none" opacity="0"></g>
+    <!-- Each character is generated from editable SVG paths by catMarkup(). -->
+    <g id="L"></g>
+    <g id="R"></g>
+    <use id="big" href="#h" xlink:href="#h" fill="#fcaec0" stroke="#4e2c12" stroke-width="2.6" stroke-linejoin="round"/>
+    <g id="broke" opacity="0">
+      <path class="broken-left" d="M-2-12C-5-17-9-17-12-15C-20-10-17 0-13 4C-9 9-5 12-2 14L-3 6L-7 2L-2-3L-5-8Z" fill="#d9d9dd" stroke="#4f3524" stroke-width="2" stroke-linejoin="round"/>
+      <path class="broken-right" d="M2-12C5-17 9-17 12-15C20-10 17 0 13 4C9 9 5 12 2 14L3 6L7 2L2-3L5-8Z" fill="#d9d9dd" stroke="#4f3524" stroke-width="2" stroke-linejoin="round"/>
+    </g>
+    <path id="spark" d="M235 120q2 11 13 13q-11 2-13 13q-2-11-13-13q11-2 13-13Z" fill="#f9a8d4" opacity="0"/>
+    <g id="hearts"></g>
+  </svg>
+  <h2>Acción</h2>
+  <div id="opts">
+    <label class="opt"><input type="radio" name="a" value="abrazarse"> Abrazarse</label>
+    <label class="opt"><input type="radio" name="a" value="patita"> Agarrarse de la patita</label>
+    <label class="opt"><input type="radio" name="a" value="besarse"> Besarse</label>
+    <label class="opt"><input type="radio" name="a" value="llorar"> Llorar al separarse</label>
+  </div>
+  <label class="sw">Sonrojarse<input type="checkbox" id="blush" checked><span></span></label>
+  <p class="tip">toca a los gatitos para que salten ✦</p>
+</main>
+<script>
+(() => {
+'use strict';
+if (window.self !== window.top) document.body.classList.add('in-frame');
+const $ = s => document.querySelector(s), NS = 'http://www.w3.org/2000/svg';
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const STK = '#4e2c12';
+const EYE = '#4e2c12';
+// Coordenadas calcadas de la referencia; cx es el centro de cada gato (suelo en y=572).
+const BODY_PATH = 'M150 150C162 128 172 116 186 117C200 119 212 137 224 148Q244 143 264 146C274 128 284 99 302 97C320 97 336 122 352 150C382 196 404 240 425 285C445 330 452 375 451 420C449 480 425 523 390 545C355 567 310 572 262 572C200 572 145 562 112 535C82 508 72 470 72 420C72 360 88 300 104 260C116 215 130 180 150 150Z';
+const CAT_CONFIG = [
+  { id: 'L', cx: 262, dir: 1, body: '#b7ac9e', stripe: '#6f6258', shape: BODY_PATH,
+    tail: 'M92 505C55 478 18 425 13 385C10 360 36 348 50 364C64 385 66 412 84 430Z', pivot: '86 470',
+    brow: 'M228 155l4 15M246 152l2 17M264 150l-2 15',
+    eyes: [[203,207],[305,190]], mouth: [256,204],
+    cheeks: 'M188 228l-4 16M204 227l-4 16M220 226l-4 16M303 209l-4 16M319 207l-4 16M335 205l-4 16',
+    whiskers: 'M93 193L148 196M90 230L152 216M350 160L403 150M354 182L411 188',
+    paws: ['M306 265C300 240 285 226 270 232C256 242 262 262 242 275', 'M228 274C220 254 234 234 252 236C268 240 270 262 292 275'],
+    feet: 'M252 544C242 525 258 498 277 500C296 505 290 530 273 544M354 524C342 515 345 490 327 486C310 485 304 505 312 520' },
+  { id: 'R', cx: 678, dir: -1, body: '#7b6e65', stripe: '#575048', belly: '#d6d4d7',
+    shape: 'M585 130C600 100 618 63 640 61C660 62 670 90 678 108Q704 114 726 112C740 95 752 79 768 79C790 82 804 115 814 135C836 180 850 220 864 270C878 320 884 370 882 420C878 480 855 522 815 546C775 568 730 572 678 572C615 572 560 562 522 535C485 505 473 460 473 410C473 350 485 300 500 260C520 210 550 170 585 130Z',
+    tail: 'M866 505C905 470 940 405 947 362C950 336 920 328 904 344C888 365 884 405 870 425Z', pivot: '870 470',
+    brow: 'M678 116l4 21M697 115l1 22M716 116l-3 20',
+    eyes: [[633,155],[742,168]], mouth: [689,174],
+    cheeks: 'M603 168l3 16M620 170l3 16M637 172l4 16M725 187l3 16M742 189l3 16M759 191l4 16',
+    whiskers: 'M527 117L581 132M518 155L574 154M802 162L858 158M802 186L862 200',
+    paws: ['M634 234C628 212 645 195 662 200C678 208 668 232 650 247', 'M720 247C722 222 708 202 688 206C672 214 680 236 702 249'],
+    feet: 'M584 517C572 505 590 474 612 478C632 486 620 510 604 524M692 532C678 525 685 490 664 486C646 486 640 510 650 525' }
+];
+
+function catMarkup(cat) {
+  const [mx, my] = cat.mouth;
+  const eyes = fn => cat.eyes.map(([x, y], i) => fn(x, y, i)).join('');
+  const openEyes = cat.id === 'L'
+    ? eyes((x, y) => `<circle cx="${x}" cy="${y}" r="12"/>`)
+    : eyes((x, y) => `<path d="M${x - 13} ${y - 2}l26 4" stroke="${EYE}" stroke-width="12" stroke-linecap="round"/>`);
+  const markings = cat.id === 'L'
+    ? `<path d="M112 243C140 248 138 282 100 284ZM95 310C126 312 122 356 82 357Z" fill="${cat.stripe}" opacity=".8"/>`
+    : `<path d="M590 122C605 88 622 61 640 61C660 62 670 90 678 108Q670 124 659 108Q648 124 636 106Q623 122 612 106Q602 126 590 122ZM726 112C740 95 752 79 768 79C785 82 798 105 810 128Q798 148 786 132Q774 150 762 130Q750 146 740 126Q730 130 726 112Z" fill="${cat.stripe}"/>`;
+  const belly = cat.belly
+    ? `<path d="M497 475C492 440 500 420 510 390C535 300 590 210 665 207C735 205 785 290 798 390C806 450 806 510 795 550C760 590 620 590 550 560C520 535 501 505 497 475Z" fill="${cat.belly}"/>` : '';
+
+  return `<g class="cat-art" transform="scale(.5) translate(${-cat.cx} -572)">
+    <clipPath id="b${cat.id}"><path d="${cat.shape}"/></clipPath>
+    <clipPath id="t${cat.id}"><path d="${cat.tail}"/></clipPath>
+    <g class="tail"><path d="${cat.tail}" fill="${cat.body}"/>
+      ${cat.id === 'L' ? `<path d="M0 392L80 365M14 434L90 404M40 476L105 446" stroke="${cat.stripe}" stroke-width="19" clip-path="url(#t${cat.id})"/>` : ''}
+      <path d="${cat.tail}" fill="none" stroke="${STK}" stroke-width="12" stroke-linejoin="round"/></g>
+    <path class="cat-body" d="${cat.shape}" fill="${cat.body}"/>
+    <g class="markings" clip-path="url(#b${cat.id})">${belly}${markings}
+      <path d="${cat.brow}" stroke="${cat.stripe}" stroke-width="8" stroke-linecap="round"/></g>
+    <path d="${cat.shape}" fill="none" stroke="${STK}" stroke-width="12" stroke-linejoin="round"/>
+    <path class="paws" d="${cat.feet}" fill="none" stroke="${STK}" stroke-width="11" stroke-linecap="round"/>
+    <g class="face">
+      <g class="eyes-open" fill="${EYE}">${openEyes}</g>
+      <g class="eyes-happy" fill="none" stroke="${EYE}" stroke-width="10" stroke-linecap="round">${eyes((x, y) => `<path d="M${x - 14} ${y + 5}q14 -15 28 0"/>`)}</g>
+      <g class="eyes-sad" fill="none" stroke="${EYE}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">${eyes((x, y, i) => `<path d="M${x + (i ? 13 : -13)} ${y - 11}l${i ? -23 : 23} 11 ${i ? 23 : -23} 11"/>`)}</g>
+      <g fill="none" stroke="${EYE}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M${mx - 1} ${my - 14}v8"/>
+        <path class="mouth-smile" d="M${mx - 17} ${my - 2}q8 14 17 1q9 13 17-1"/>
+        <path class="mouth-kiss" d="M${mx - 5} ${my - 4}q15 2 1 9q14 6-1 12"/>
+        <path class="mouth-frown" fill="#e9788f" stroke-width="6" d="M${mx - 13} ${my + 11}C${mx - 11} ${my - 6} ${mx + 11} ${my - 6} ${mx + 13} ${my + 11}Q${mx} ${my + 6} ${mx - 13} ${my + 11}Z"/>
+      </g>
+      <path class="cheek" d="${cat.cheeks}" stroke="#f7a3b8" stroke-width="10" stroke-linecap="round"/>
+      <path class="whiskers" d="${cat.whiskers}" stroke="${STK}" stroke-width="11" stroke-linecap="round"/>
+      <g class="streams">${eyes((x, y, i) => {
+        const k = i ? 1 : -1, d = `M${x + k * 8} ${y + 18}q${k * 12} 18 ${k * 12} 48`;
+        return `<g fill="none" stroke-linecap="round"><path d="${d}" stroke="#4f9fe8" stroke-width="17"/><path d="${d}" stroke="#a9dcff" stroke-width="11"/><path class="flow" d="${d}" stroke="#fff" stroke-width="4" stroke-dasharray="5 22"/></g><g transform="translate(${x + k * 8} ${y + 18})"><ellipse rx="11" ry="10" fill="#a9dcff" stroke="#4f9fe8" stroke-width="3"/><circle cx="-3" cy="-3" r="3.5" fill="#fff"/></g>`;
+      })}</g>
+      ${eyes((x, y, i) => [0].map(() => `<g transform="translate(${x} ${y + 8})"><path class="tear" data-side="${i ? 1 : -1}" d="M0-4C-13 13-13 24 0 26C13 24 13 13 0-4Z" fill="#a9dcff" stroke="#4f9fe8" stroke-width="4"/></g>`).join(''))}
+    </g>
+    <g class="arms" fill="none" stroke-linecap="round">
+      <g stroke="${STK}" stroke-width="11"><path d="${cat.paws[0]}" class="paw-inner"/><path d="${cat.paws[1]}"/></g>
+      <g class="reach"><path class="arm-shape" fill="${cat.body}" stroke="${STK}" stroke-width="11" stroke-linejoin="round"/>
+        <path class="toes" d="M-6-9l10 3M-6 7l10-2" stroke="${STK}" stroke-width="6"/></g>
+    </g>
+  </g>`;
+}
+
+const cats = CAT_CONFIG.map(config => {
+  const root = $('#' + config.id);
+  root.innerHTML = catMarkup(config);
+  const query = selector => root.querySelector(selector);
+  return {
+    root,
+    cfg: config,
+    reach: query('.reach'),
+    toes: query('.toes'),
+    inner: query('.paw-inner'),
+    tail: query('.tail'),
+    arms: query('.arms'),
+    armShape: query('.arm-shape'),
+    eyesOpen: query('.eyes-open'),
+    eyesHappy: query('.eyes-happy'),
+    eyesSad: query('.eyes-sad'),
+    mouthSmile: query('.mouth-smile'),
+    mouthKiss: query('.mouth-kiss'),
+    mouthFrown: query('.mouth-frown'),
+    tears: [...root.querySelectorAll('.tear')],
+    streams: query('.streams'),
+    flows: [...root.querySelectorAll('.flow')],
+    hop: 0
+  };
+});
+const chain = $('#chain'), puddles = [...$('#puddles').children];
+// Eslabones alternados: uno de frente (anillo) y otro de canto (barra).
+const links = Array.from({ length: 17 }, (_, i) => {
+  const g = document.createElementNS(NS, 'g');
+  g.innerHTML = i % 2
+    ? '<path d="M-6 0H6" stroke="#4e2c12" stroke-width="6" stroke-linecap="round"/><path d="M-6 0H6" stroke="#c9ced8" stroke-width="2.4" stroke-linecap="round"/>'
+    : '<ellipse rx="6.5" ry="4.5" stroke="#4e2c12" stroke-width="4.6"/><ellipse rx="6.5" ry="4.5" stroke="#e4e8ef" stroke-width="2"/>';
+  return chain.appendChild(g);
+});
+const shadows = [$('#shL'), $('#shR')], big = $('#big'), broke = $('#broke'), hearts = $('#hearts');
+const POSES = {
+  inicio:    { d: 208, lean: 0, arm: 0, heart: 1, cry: 0, size: 1, eyes: 'open',  mouth: 'smile' },
+  abrazarse: { d: 146, lean: 8, arm: 0, heart: 1, cry: 0, size: 1, eyes: 'happy', mouth: 'smile' },
+  patita:    { d: 250, lean: 0, arm: 1, heart: 1, cry: 0, size: 1, eyes: 'open',  mouth: 'smile' },
+  besarse:   { d: 154, lean: 9, arm: 0, heart: 1, cry: 0, size: 1, eyes: 'happy', mouth: 'kiss' },
+  llorar:    { d: 288, lean: 4, arm: 0, heart: 0, cry: 1, size: .86, eyes: 'sad',  mouth: 'frown' }
+};
+const S = Object.assign({}, POSES.inicio);
+let mode = 'inicio', T = 0, last = performance.now(), paused = false, lastH = 0;
+const show = (el, visible) => { el.style.display = visible ? '' : 'none'; };
+
+function heart(x, y, s, color) {
+  if (hearts.childElementCount > 26) return;
+  const g = document.createElementNS(NS, 'g'), u = document.createElementNS(NS, 'use');
+  g.setAttribute('transform', `translate(${x} ${y}) scale(${s})`);
+  u.setAttribute('href', '#h'); u.setAttribute('fill', color || '#f9a8d4');
+  u.setAttribute('stroke', STK); u.setAttribute('stroke-width', '1.6'); u.setAttribute('class', 'fh');
+  u.style.setProperty('--dx', `${(Math.random() - .5) * 50}px`);
+  g.appendChild(u); hearts.appendChild(g);
+  setTimeout(() => g.remove(), 2700);
+}
+function burst(n) { for (let i = 0; i < n; i++) setTimeout(() => heart(235 + (Math.random() - .5) * 70, 70 + Math.random() * 22, .8 + Math.random() * .5), i * 90); }
+
+function setMode(m) {
+  if (m === mode && m !== 'inicio') { if (m === 'besarse' || m === 'abrazarse') burst(5); return; }
+  mode = m;
+  if (m === 'besarse') setTimeout(() => burst(8), 500);
+  if (m === 'abrazarse') setTimeout(() => burst(6), 450);
+  if (m === 'patita') setTimeout(() => burst(3), 500);
+}
+document.querySelectorAll('#opts label').forEach(label => label.addEventListener('click', () => setMode(label.querySelector('input').value)));
+$('#blush').addEventListener('change', e => document.body.classList.toggle('noblush', !e.target.checked));
+$('#pause').addEventListener('click', e => { paused = !paused; e.currentTarget.textContent = paused ? '▶' : '❚❚'; });
+cats.forEach((cat, i) => cat.root.addEventListener('pointerdown', () => {
+  cat.hop = 1; heart(235 + (i ? 1 : -1) * S.d / 2, 48, 1);
+}));
+
+function render() {
+  const P = POSES[mode], tug = Math.sin(T * 1.6) * 11 * S.cry, d = S.d + tug, xs = [235 - d / 2, 235 + d / 2];
+  // Pucheros suaves: un sollozo lento, como tomando aire.
+  cats.forEach((cat, i) => {
+    const hopY = Math.sin(cat.hop * Math.PI) * 18;
+    const sob = S.cry * Math.max(0, Math.sin(T * 4.5 + i * 1.3)), shake = S.cry * Math.sin(T * 3 + i * Math.PI) * 2.5;
+    cat.root.setAttribute('transform', `translate(${(xs[i] + shake).toFixed(1)} ${(285 - hopY - sob * 4).toFixed(1)}) rotate(${((i ? -1 : 1) * (S.lean - tug * .2) + shake).toFixed(2)}) scale(${(S.size * (1 + sob * .025)).toFixed(3)} ${(S.size * (1 - sob * .045)).toFixed(3)})`);
+    shadows[i].setAttribute('cx', xs[i].toFixed(1));
+    shadows[i].setAttribute('rx', ((i ? 90 : 86) - hopY * .8).toFixed(1));
+    // Brazo articulado: hombro, codo y patita. Nace en el pecho, lejos de la boca.
+    const a = S.arm, { cx, dir } = cat.cfg;
+    // La base queda dentro del costado y sin contorno: el brazo se funde con el cuerpo.
+    const sx = cx + dir * (cat.cfg.id === 'L' ? 152 : 168), sy = 330;
+    const hx = sx + dir * a * (cx + dir * S.d - sx) * dir, hy = sy + a * 4;
+    const bow = a * 10, c1 = sx + (hx - sx) * .4, c2 = sx + (hx - sx) * .75;
+    // Ancho en el hombro, más fino en la muñeca y redondeado en la patita.
+    const armD = `M${sx} ${sy - 34}C${c1} ${sy - 30 + bow} ${c2} ${hy - 22 + bow / 2} ${hx} ${hy - 23}` +
+      `C${hx + dir * 32} ${hy - 23} ${hx + dir * 32} ${hy + 23} ${hx} ${hy + 23}` +
+      `C${c2} ${hy + 22 + bow / 2} ${c1} ${sy + 38 + bow} ${sx} ${sy + 42}`;
+    cat.armShape.setAttribute('d', armD);
+    cat.toes.setAttribute('transform', `translate(${hx.toFixed(1)} ${hy.toFixed(1)}) scale(${dir} 1)`);
+    show(cat.reach, a > .08);
+    show(cat.inner, a <= .08);
+    const tailPivot = cat.cfg.pivot;
+    cat.tail.setAttribute('transform', `rotate(${(Math.sin(T * 3 + i * 2) * 8 * (1 - S.cry * .75)).toFixed(1)} ${tailPivot})`);
+    const blink = P.eyes === 'open' && T % 3.8 > 3.65;
+    show(cat.eyesOpen, P.eyes === 'open' && !blink);
+    show(cat.eyesHappy, P.eyes === 'happy' || blink);
+    show(cat.eyesSad, P.eyes === 'sad');
+    show(cat.mouthSmile, P.mouth === 'smile');
+    show(cat.mouthKiss, P.mouth === 'kiss');
+    show(cat.mouthFrown, P.mouth === 'frown');
+    show(cat.streams, S.cry > .02);
+    cat.streams.setAttribute('opacity', S.cry.toFixed(2));
+    cat.flows.forEach(f => f.setAttribute('stroke-dashoffset', (-T * 45 % 27).toFixed(1)));
+    cat.tears.forEach((drop, j) => {
+      // Una sola gotita por ojo, que resbala despacio por la mejilla.
+      const q = (T * .55 + j * .5 + i * .25) % 1, side = +drop.dataset.side;
+      drop.setAttribute('transform', `translate(${(side * (20 + 16 * q)).toFixed(1)} ${(62 + 55 * q * q).toFixed(1)}) scale(${(.55 + .3 * q).toFixed(2)})`);
+      drop.setAttribute('opacity', (S.cry * Math.min(1, q * 5, (1 - q) * 3)).toFixed(2));
+    });
+    puddles[i].setAttribute('cx', xs[i].toFixed(1));
+    puddles[i].setAttribute('rx', (S.cry * 36).toFixed(1));
+    puddles[i].setAttribute('opacity', (S.cry * .45).toFixed(2));
+    cat.hop = Math.max(0, cat.hop - 1 / 50 * 1.2);
+  });
+  const hs = 2.5 * S.heart * (1 + .03 * Math.sin(T * 5));
+  big.setAttribute('transform', `translate(235 42) scale(${(hs * 1.12).toFixed(2)} ${(hs * .92).toFixed(2)})`);
+  big.setAttribute('opacity', clamp(S.heart * 1.4, 0, 1).toFixed(2));
+  broke.setAttribute('opacity', S.cry.toFixed(2));
+  broke.setAttribute('transform', `translate(235 50) rotate(${(Math.sin(T * 9) * 4 * S.cry).toFixed(1)}) scale(1.25)`);
+  broke.querySelector('.broken-left').setAttribute('transform', `translate(${-2 - 2 * S.cry} 0)`);
+  broke.querySelector('.broken-right').setAttribute('transform', `translate(${2 + 2 * S.cry} 0)`);
+  $('#spark').setAttribute('opacity', mode === 'patita' ? (S.arm * (.7 + .3 * Math.sin(T * 6))).toFixed(2) : 0);
+  // Cuanto más se alejan, menos cuelga la cadena.
+  const x0 = xs[0] + 88 * S.size, x1 = xs[1] - 88 * S.size, sag = Math.max(3, (315 - d) * 1.1);
+  const at = t => [x0 + (x1 - x0) * t, 232 + 4 * sag * t * (1 - t)];
+  links.forEach((link, i) => {
+    const t = i / (links.length - 1), [x, y] = at(t);
+    const angle = Math.atan2(4 * sag * (1 - 2 * t), x1 - x0) * 180 / Math.PI;
+    link.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${angle.toFixed(1)})`);
+  });
+  chain.setAttribute('opacity', S.cry.toFixed(2));
+  if (S.heart > .9 && mode !== 'inicio' && T - lastH > .65) { lastH = T; heart(235 + (Math.random() - .5) * 60, 72, .7 + Math.random() * .4); }
+}
+
+function frame(now) {
+  requestAnimationFrame(frame);
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  if (paused) return;
+  T += dt;
+  const P = POSES[mode], k = Math.min(1, dt * 6);
+  for (const key of ['d', 'lean', 'arm', 'heart', 'cry', 'size']) S[key] += (P[key] - S[key]) * k;
+  render();
+}
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
