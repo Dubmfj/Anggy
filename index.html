@@ -338,6 +338,102 @@
     pointer-events: none;
   }
 
+  #calendarCornerBtn {
+    position: fixed;
+    top: calc(70px + env(safe-area-inset-top, 0px));
+    right: calc(16px + env(safe-area-inset-right, 0px));
+    z-index: 11;
+    display: none;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 15px;
+    border: 1px solid rgba(244, 164, 194, 0.58);
+    border-radius: 24px;
+    background: linear-gradient(120deg, rgba(48, 23, 45, 0.9), rgba(31, 23, 49, 0.88));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 0 18px rgba(244, 114, 182, 0.22), inset 0 0 12px rgba(251, 191, 36, 0.08);
+    color: #fff3f8;
+    font: italic 500 15px 'Cormorant Garamond', Georgia, serif;
+    text-decoration: none;
+    text-shadow: 0 0 10px rgba(244, 164, 194, 0.48);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+  #calendarCornerBtn .calendar-corner-icon {
+    color: #ffd1e1;
+    font-style: normal;
+    font-size: 17px;
+  }
+  #calendarCornerBtn:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255, 209, 225, 0.88);
+    box-shadow: 0 0 25px rgba(244, 114, 182, 0.4), inset 0 0 14px rgba(251, 191, 36, 0.12);
+  }
+  #calendarCornerBtn:active { transform: scale(0.96); }
+
+  #calendarLockOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 22px;
+    background: rgba(5, 3, 14, 0.72);
+    backdrop-filter: blur(9px);
+    -webkit-backdrop-filter: blur(9px);
+  }
+  #calendarLockOverlay.open {
+    display: flex;
+    animation: fadeInModal .35s ease;
+  }
+  .calendar-lock-card {
+    width: min(390px, calc(100vw - 36px));
+    padding: 30px 27px 24px;
+    border: 1px solid rgba(244, 164, 194, 0.5);
+    border-radius: 27px;
+    background:
+      radial-gradient(ellipse at 50% 0, rgba(244, 114, 182, 0.14), transparent 56%),
+      linear-gradient(145deg, rgba(29, 17, 39, 0.97), rgba(11, 8, 21, 0.98));
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), 0 0 32px rgba(244, 114, 182, 0.2);
+    text-align: center;
+  }
+  .calendar-lock-ornament {
+    display: block;
+    margin-bottom: 12px;
+    color: #f9a8d4;
+    font-size: 24px;
+    text-shadow: 0 0 18px rgba(244, 114, 182, 0.58);
+  }
+  .calendar-lock-card h2 {
+    margin: 0 0 12px;
+    color: #fff5fa;
+    font: italic 500 clamp(25px, 6vw, 31px)/1.2 'Cormorant Garamond', Georgia, serif;
+    text-shadow: 0 0 18px rgba(244, 114, 182, 0.22);
+  }
+  .calendar-lock-card p {
+    margin: 0 0 22px;
+    color: rgba(245, 225, 238, 0.82);
+    font: italic 400 17px/1.55 'Cormorant Garamond', Georgia, serif;
+  }
+  .calendar-lock-close {
+    width: 100%;
+    padding: 11px 16px;
+    border: 1px solid rgba(244, 164, 194, 0.42);
+    border-radius: 15px;
+    background: linear-gradient(100deg, rgba(244, 114, 182, 0.18), rgba(147, 197, 253, 0.12));
+    color: #fff3f8;
+    font: italic 600 17px 'Cormorant Garamond', Georgia, serif;
+    cursor: pointer;
+    transition: background .2s, transform .2s;
+  }
+  .calendar-lock-close:hover {
+    transform: translateY(-1px);
+    background: linear-gradient(100deg, rgba(244, 114, 182, 0.3), rgba(147, 197, 253, 0.2));
+  }
+
   /* ========== MODAL GLASSMORPHISM: ESCRIBE TU DESEO ========== */
   #wishOverlay {
     position: fixed;
@@ -1183,6 +1279,7 @@
   body.love-book-active #hint,
   body.love-book-active #wishBtnGroup,
   body.love-book-active #gatitosCornerBtn,
+  body.love-book-active #calendarCornerBtn,
   body.love-book-active #ramoMessageOverlay {
     display: none !important;
   }
@@ -2043,6 +2140,17 @@
 <a id="gatitosCornerBtn" href="gatitos.html" aria-label="Ver los gatitos" title="Ver los gatitos">
   <img src="gatitos_btn.png" alt="">
 </a>
+<a id="calendarCornerBtn" href="365-cosas.html" aria-label="Abrir una sorpresa">
+  <span class="calendar-corner-icon" aria-hidden="true">♡</span> <span id="calendarCornerBtnLabel">365</span>
+</a>
+<div id="calendarLockOverlay" role="dialog" aria-modal="true" aria-labelledby="calendarLockTitle" aria-describedby="calendarLockMessage">
+  <div class="calendar-lock-card">
+    <span class="calendar-lock-ornament" aria-hidden="true">✦　♡　✦</span>
+    <h2 id="calendarLockTitle">Una sorpresa para ti</h2>
+    <p id="calendarLockMessage">Todavía no puedo mostrarte lo que preparé. Vuelve más tarde… quizá ya esté lista. ♡</p>
+    <button class="calendar-lock-close" id="calendarLockClose" type="button">Seguir esperando</button>
+  </div>
+</div>
 
 <!-- Fase 1: Botón esquina permanente del ramo -->
 <button id="ramoCornerBtn" type="button" aria-label="Ver tu libro">
@@ -2957,6 +3065,11 @@
   const msgEl = $('msg1111');
   const wishBtnGroupEl = $('wishBtnGroup');
   const gatitosCornerBtnEl = $('gatitosCornerBtn');
+  const calendarCornerBtnEl = $('calendarCornerBtn');
+  const calendarCornerBtnLabelEl = $('calendarCornerBtnLabel');
+  const calendarLockOverlayEl = $('calendarLockOverlay');
+  const calendarLockCloseEl = $('calendarLockClose');
+  const calendarOpensAt = new Date(2027, 0, 1, 0, 0, 0);
   const wishBtnEl = $('wishBtn');
   const wishBtnTextEl = $('wishBtnText');
   const wishesListBtnEl = $('wishesListBtn');
@@ -2965,10 +3078,47 @@
   let countdownRunning = false;
   let galaxySpeedMult = 1;        // multiplicador de velocidad de rotación
 
+  function updateCalendarButtonLabel() {
+    const isOpen = Date.now() >= calendarOpensAt.getTime();
+    calendarCornerBtnLabelEl.textContent = isOpen ? '365 razones' : '365';
+    calendarCornerBtnEl.setAttribute('aria-label', isOpen ? 'Abrir 365 razones' : 'Abrir una sorpresa');
+    if (!isOpen) {
+      window.setTimeout(
+        updateCalendarButtonLabel,
+        Math.min(calendarOpensAt.getTime() - Date.now(), 2147483647)
+      );
+    }
+  }
+  updateCalendarButtonLabel();
+
+  function closeCalendarLock() {
+    calendarLockOverlayEl.classList.remove('open');
+    calendarCornerBtnEl.focus();
+  }
+
+  calendarCornerBtnEl.addEventListener('click', e => {
+    if (Date.now() >= calendarOpensAt.getTime()) return;
+    e.preventDefault();
+    calendarLockOverlayEl.classList.add('open');
+    calendarLockCloseEl.focus();
+  });
+  calendarLockCloseEl.addEventListener('click', closeCalendarLock);
+  calendarLockOverlayEl.addEventListener('click', e => {
+    if (e.target === calendarLockOverlayEl) closeCalendarLock();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && calendarLockOverlayEl.classList.contains('open')) {
+      closeCalendarLock();
+    }
+  });
+
   // Muestra / oculta el grupo de botones de deseo y ajusta su estilo
   function updateWishBtnVisibility() {
     if (gatitosCornerBtnEl) {
       gatitosCornerBtnEl.style.display = started && !ramoActivo ? 'inline-flex' : 'none';
+    }
+    if (calendarCornerBtnEl) {
+      calendarCornerBtnEl.style.display = started && !ramoActivo ? 'inline-flex' : 'none';
     }
     if (!wishBtnGroupEl) return;
     if (started && !ramoActivo) {
@@ -3228,6 +3378,8 @@
     const stopElements = [
       $('wishBtnGroup'),
       gatitosCornerBtnEl,
+      calendarCornerBtnEl,
+      calendarLockOverlayEl,
       wishBtn,
       wishesListBtn,
       wishOverlay,
@@ -4376,6 +4528,7 @@
         const h = $('hint'); if (h) h.classList.remove('on');
         if (wishBtnGroupEl) wishBtnGroupEl.style.display = 'none';
         if (gatitosCornerBtnEl) gatitosCornerBtnEl.style.display = 'none';
+        if (calendarCornerBtnEl) calendarCornerBtnEl.style.display = 'none';
         if (!isSimRamo) {
           try {
             const a = JSON.parse(localStorage.getItem('ramo_orden') || '[]');
@@ -4946,6 +5099,7 @@
         const h = $('hint'); if (h) h.classList.remove('on');
         if (wishBtnGroupEl) wishBtnGroupEl.style.display = 'none';
         if (gatitosCornerBtnEl) gatitosCornerBtnEl.style.display = 'none';
+        if (calendarCornerBtnEl) calendarCornerBtnEl.style.display = 'none';
         if (cornerBtn) cornerBtn.style.display = 'none';
         if (hudBottom) hudBottom.style.display = 'none';
         if (title) {
